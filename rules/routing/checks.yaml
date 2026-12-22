@@ -1,0 +1,94 @@
+- id: WIDTH
+  name: 走线宽度下界
+  version: 1.0.0
+  kind: conditional
+  scope: track
+  trigger: type=track
+  fields:
+  - width
+  - minimum
+  units: mm
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/routing.md
+  skills:
+  - pcb-routing
+  - pcb-review
+- id: SPACE
+  name: 铜边缘净距
+  version: 1.0.0
+  kind: conditional
+  scope: clearance
+  trigger: type=clearance
+  fields:
+  - gap
+  - minimum
+  units: mm
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/routing.md
+  skills:
+  - pcb-routing
+  - pcb-review
+- id: BODY
+  name: 受保护本体无穿越
+  version: 1.0.0
+  kind: conditional
+  scope: body
+  trigger: type=body
+  fields:
+  - intersects
+  units: 布尔
+  method: 'false'
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/routing.md
+  skills:
+  - pcb-routing
+  - pcb-review
+- id: PAIR
+  name: 差分长度差
+  version: 1.0.0
+  kind: conditional
+  scope: pair
+  trigger: type=pair
+  fields:
+  - plus
+  - minus
+  - tolerance
+  units: mm
+  method: pair
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/routing.md
+  skills:
+  - pcb-routing
+  - pcb-review
+- id: ZONE
+  name: 不侵入禁布区
+  version: 1.0.0
+  kind: conditional
+  scope: keepout
+  trigger: type=keepout
+  fields:
+  - intersects
+  units: 布尔
+  method: 'false'
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/routing.md
+  skills:
+  - pcb-routing
+  - pcb-review

@@ -1,0 +1,22 @@
+- id: VIA
+  name: 过孔成品孔与环宽
+  version: 1.0.0
+  kind: conditional
+  scope: via
+  trigger: type=via
+  fields:
+  - hole
+  - diameter
+  - minHole
+  - minRing
+  units: mm
+  method: via
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/dfm.md
+  skills:
+  - pcb-placement
+  - pcb-routing
+  - pcb-review

@@ -1,0 +1,94 @@
+- id: PIN
+  name: 引脚实际连接与预期一致
+  version: 1.0.0
+  kind: conditional
+  scope: pin
+  trigger: type=pin
+  fields:
+  - net
+  - expected
+  units: 网络名
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/schematic/electric.md
+  skills:
+  - schematic-design
+  - schematic-review
+- id: NC
+  name: 明确标记不连接的脚无网络
+  version: 1.0.0
+  kind: conditional
+  scope: nc
+  trigger: type=nc
+  fields:
+  - net
+  units: 网络名
+  method: empty
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/schematic/electric.md
+  skills:
+  - schematic-design
+  - schematic-review
+- id: FPC
+  name: 按触点映射比较两端网络
+  version: 1.0.0
+  kind: conditional
+  scope: contact
+  trigger: type=contact
+  fields:
+  - actual
+  - expected
+  units: 网络名
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/schematic/electric.md
+  skills:
+  - schematic-design
+  - schematic-review
+- id: BOM
+  name: 相同规格物料编号一致
+  version: 1.0.0
+  kind: conditional
+  scope: part
+  trigger: type=part
+  fields:
+  - supplier
+  - expected
+  units: 编号
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/schematic/electric.md
+  skills:
+  - schematic-design
+  - schematic-review
+- id: TOPO
+  name: 排版前后电气摘要一致
+  version: 1.0.0
+  kind: conditional
+  scope: drawing
+  trigger: type=drawing
+  fields:
+  - before
+  - after
+  units: 摘要
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/schematic/drawing.md
+  skills:
+  - schematic-layout
+  - schematic-review

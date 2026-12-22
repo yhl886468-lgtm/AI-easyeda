@@ -1,0 +1,566 @@
+framework:
+  name: AI-easyeda
+  version: 1.0.0-rc9
+  management: local
+  git_required: false
+official_bridge:
+  name: easyeda-api-skill
+  path: bridge/easyeda-api-skill
+  source: https://github.com/easyeda/easyeda-api-skill/releases/download/v1.1.105/easyeda-api-skill.zip
+  version: 1.1.105
+  downloaded: '2026-12-18'
+  sha256: 42a531741db945a06d283ba473fa316e6f5cde70cda195d37d5bb2db487792e7
+  read_only: true
+  auto_update: false
+  custom_bridge_allowed: false
+execution:
+  explicit: true
+  on_error: block
+  fallback: false
+common:
+- AGENTS.md
+- config/runtime.yaml
+- templates/report.md
+project_routes:
+  domains:
+    power: [power-design]
+    analog: [analog-design]
+    digital: [digital-design]
+    rf: [rf-design]
+    emc: [emc-design]
+    thermal: [thermal-design]
+  stages:
+    schematic: [schematic-design]
+    sheets: [schematic-layout]
+    schematic-review: [schematic-review]
+    placement: [pcb-placement]
+    routing: [pcb-routing]
+    copper: [pcb-copper]
+    board-review: [pcb-review]
+    board: [pcb-layout]
+    full: [schematic-design, schematic-layout, schematic-review, pcb-layout]
+skills:
+  eda-master:
+    entry: skills/eda-master/SKILL.md
+    version: 1.0.3
+    mode: Design
+    permission: coordinate
+    files:
+    - standards/general.md
+    - templates/design.md
+    - config/preferences.yaml
+    - validators/schematic/scope.py
+    rules: []
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  schematic-design:
+    entry: skills/schematic-design/SKILL.md
+    version: 1.0.3
+    mode: Design
+    permission: schematic-design
+    files:
+    - standards/schematic/electric.md
+    - standards/safety.md
+    - templates/design.md
+    - config/preferences.yaml
+    - knowledge/calculations/guide.md
+    - knowledge/circuit-theory/guide.md
+    - validators/electrical/calculate.py
+    - rules/schematic/checks.yaml
+    - validators/schematic/checks.py
+    - scripts/check.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - validators/schematic/scope.py
+    - standards/schematic/drawing.md
+    rules:
+    - PIN
+    - NC
+    - FPC
+    - BOM
+    - RATE
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains:
+    - electrical
+  schematic-layout:
+    entry: skills/schematic-layout/SKILL.md
+    version: 1.0.2
+    mode: Design
+    permission: schematic-layout
+    files:
+    - templates/design.md
+    - standards/schematic/drawing.md
+    - templates/schematic.md
+    - config/preferences.yaml
+    - rules/schematic/checks.yaml
+    - validators/schematic/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    - validators/schematic/page_diff.py
+    rules:
+    - TOPO
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains:
+    - drawing
+  schematic-review:
+    entry: skills/schematic-review/SKILL.md
+    version: 1.0.3
+    mode: Design
+    permission: review
+    files:
+    - templates/design.md
+    - standards/schematic/electric.md
+    - standards/schematic/drawing.md
+    - standards/safety.md
+    - standards/dft.md
+    - templates/schematic.md
+    - config/preferences.yaml
+    - knowledge/failure-mechanisms/guide.md
+    - rules/schematic/checks.yaml
+    - validators/schematic/checks.py
+    - scripts/check.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - validators/schematic/scope.py
+    - validators/schematic/page_diff.py
+    rules:
+    - PIN
+    - NC
+    - FPC
+    - BOM
+    - TOPO
+    - RATE
+    - PROBE
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  pcb-placement:
+    entry: skills/pcb-placement/SKILL.md
+    version: 1.0.5
+    mode: Design
+    permission: pcb-placement
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - scripts/smps_gate.py
+    - standards/pcb/placement.md
+    - standards/dfm.md
+    - templates/pcb.md
+    - config/preferences.yaml
+    - rules/placement/checks.yaml
+    - validators/placement/checks.py
+    - scripts/check.py
+    - rules/manufacturing/checks.yaml
+    - validators/manufacturing/checks.py
+    - validators/schematic/scope.py
+    rules:
+    - SEP
+    - FIX
+    - VIA
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains:
+    - placement
+  pcb-routing:
+    entry: skills/pcb-routing/SKILL.md
+    version: 1.0.8
+    mode: Design
+    permission: pcb-routing
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - scripts/route_review.py
+    - scripts/smps_gate.py
+    - standards/pcb/routing.md
+    - standards/si-pi.md
+    - standards/dfm.md
+    - templates/pcb.md
+    - config/preferences.yaml
+    - rules/routing/checks.yaml
+    - validators/routing/checks.py
+    - scripts/check.py
+    - rules/manufacturing/checks.yaml
+    - validators/manufacturing/checks.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - validators/routing/geometry.py
+    - validators/schematic/scope.py
+    rules:
+    - WIDTH
+    - SPACE
+    - BODY
+    - PAIR
+    - ZONE
+    - VIA
+    - RETURN
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains:
+    - routing
+  pcb-copper:
+    entry: skills/pcb-copper/SKILL.md
+    version: 1.0.5
+    mode: Design
+    permission: pcb-copper
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - scripts/smps_gate.py
+    - standards/pcb/copper.md
+    - standards/si-pi.md
+    - templates/pcb.md
+    - config/preferences.yaml
+    - rules/copper/checks.yaml
+    - validators/copper/checks.py
+    - scripts/check.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - validators/schematic/scope.py
+    rules:
+    - GND
+    - RETURN
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains:
+    - copper
+  pcb-layout:
+    entry: skills/pcb-layout/SKILL.md
+    version: 1.0.8
+    mode: Design
+    permission: coordinate
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - standards/pcb/routing.md
+    - scripts/route_review.py
+    - scripts/smps_gate.py
+    - standards/general.md
+    - templates/pcb.md
+    - config/preferences.yaml
+    - validators/schematic/scope.py
+    rules: []
+    conditions:
+      online:
+      - official_bridge
+    children:
+    - pcb-placement
+    - pcb-routing
+    - pcb-copper
+    - pcb-review
+    change_domains:
+    - placement
+    - routing
+    - copper
+  pcb-review:
+    entry: skills/pcb-review/SKILL.md
+    version: 1.0.8
+    mode: Design
+    permission: review
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - scripts/route_review.py
+    - scripts/smps_gate.py
+    - standards/pcb/placement.md
+    - standards/pcb/routing.md
+    - standards/pcb/copper.md
+    - standards/si-pi.md
+    - standards/dfm.md
+    - standards/dft.md
+    - templates/pcb.md
+    - config/preferences.yaml
+    - knowledge/failure-mechanisms/guide.md
+    - rules/placement/checks.yaml
+    - validators/placement/checks.py
+    - scripts/check.py
+    - rules/routing/checks.yaml
+    - validators/routing/checks.py
+    - rules/copper/checks.yaml
+    - validators/copper/checks.py
+    - rules/manufacturing/checks.yaml
+    - validators/manufacturing/checks.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - validators/routing/geometry.py
+    - validators/schematic/scope.py
+    rules:
+    - SEP
+    - FIX
+    - WIDTH
+    - SPACE
+    - BODY
+    - PAIR
+    - ZONE
+    - GND
+    - VIA
+    - RETURN
+    - PROBE
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  power-design:
+    entry: skills/power-design/SKILL.md
+    version: 1.0.5
+    mode: Design
+    permission: power-design
+    files:
+    - templates/design.md
+    - standards/pcb/smps-v13.md
+    - scripts/smps_gate.py
+    - standards/power.md
+    - standards/safety.md
+    - standards/thermal.md
+    - templates/power.md
+    - config/preferences.yaml
+    - knowledge/calculations/guide.md
+    - knowledge/circuit-theory/guide.md
+    - validators/electrical/calculate.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - PWR
+    - RATE
+    - TEMP
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  analog-design:
+    entry: skills/analog-design/SKILL.md
+    version: 1.0.0
+    mode: Design
+    permission: analog-design
+    files:
+    - standards/analog.md
+    - templates/design.md
+    - config/preferences.yaml
+    - knowledge/calculations/guide.md
+    - knowledge/circuit-theory/guide.md
+    - validators/electrical/calculate.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - ADC
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  digital-design:
+    entry: skills/digital-design/SKILL.md
+    version: 1.0.1
+    mode: Design
+    permission: digital-design
+    files:
+    - standards/digital.md
+    - standards/si-pi.md
+    - templates/design.md
+    - config/preferences.yaml
+    - knowledge/calculations/guide.md
+    - knowledge/circuit-theory/guide.md
+    - validators/electrical/calculate.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - LEVEL
+    - RETURN
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  rf-design:
+    entry: skills/rf-design/SKILL.md
+    version: 1.0.0
+    mode: Design
+    permission: rf-design
+    files:
+    - standards/rf.md
+    - standards/si-pi.md
+    - templates/design.md
+    - config/preferences.yaml
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - ANT
+    - RETURN
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  emc-design:
+    entry: skills/emc-design/SKILL.md
+    version: 1.0.0
+    mode: Design
+    permission: emc-design
+    files:
+    - standards/emc.md
+    - standards/safety.md
+    - templates/design.md
+    - config/preferences.yaml
+    - knowledge/failure-mechanisms/guide.md
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - RATE
+    - ESD
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  thermal-design:
+    entry: skills/thermal-design/SKILL.md
+    version: 1.0.0
+    mode: Design
+    permission: thermal-design
+    files:
+    - standards/thermal.md
+    - templates/design.md
+    - config/preferences.yaml
+    - knowledge/calculations/guide.md
+    - knowledge/circuit-theory/guide.md
+    - validators/electrical/calculate.py
+    - rules/validation/checks.yaml
+    - validators/electrical/checks.py
+    - scripts/check.py
+    - validators/schematic/scope.py
+    rules:
+    - TEMP
+    conditions:
+      online:
+      - official_bridge
+    children: []
+    change_domains: []
+  experience-learning:
+    entry: skills/experience-learning/SKILL.md
+    version: 1.0.0
+    mode: Learning
+    permission: experience-learning
+    files:
+    - standards/general.md
+    - templates/experience.md
+    - knowledge/failure-mechanisms/guide.md
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []
+  change-analysis:
+    entry: skills/change-analysis/SKILL.md
+    version: 1.0.0
+    mode: Optimization
+    permission: change-analysis
+    files:
+    - standards/general.md
+    - templates/diff.md
+    - optimization-map.yaml
+    - optimization/analyzers/diff.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []
+  framework-optimization:
+    entry: skills/framework-optimization/SKILL.md
+    version: 1.0.1
+    mode: Optimization
+    permission: coordinate
+    files:
+    - standards/general.md
+    - templates/optimization.md
+    - knowledge/failure-mechanisms/guide.md
+    - optimization-map.yaml
+    - optimization/analyzers/diff.py
+    - scripts/backup.py
+    - scripts/integrity.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children:
+    - change-analysis
+  knowledge-review:
+    entry: skills/knowledge-review/SKILL.md
+    version: 1.0.0
+    mode: Learning
+    permission: review
+    files:
+    - standards/general.md
+    - templates/experience.md
+    - knowledge/failure-mechanisms/guide.md
+    - scripts/backup.py
+    - scripts/integrity.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []
+  skill-maintenance:
+    entry: skills/skill-maintenance/SKILL.md
+    version: 1.0.1
+    mode: Optimization
+    permission: skill-maintenance
+    files:
+    - standards/general.md
+    - templates/optimization.md
+    - scripts/backup.py
+    - scripts/integrity.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []
+  rule-maintenance:
+    entry: skills/rule-maintenance/SKILL.md
+    version: 1.0.1
+    mode: Optimization
+    permission: rule-maintenance
+    files:
+    - standards/general.md
+    - templates/optimization.md
+    - scripts/backup.py
+    - scripts/integrity.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []
+  regression-test:
+    entry: skills/regression-test/SKILL.md
+    version: 1.0.0
+    mode: Optimization
+    permission: regression-test
+    files:
+    - standards/general.md
+    - templates/report.md
+    - tests/run.py
+    - docs/maintenance.md
+    rules: []
+    conditions: {}
+    children: []

@@ -1,0 +1,34 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+*.log
+*.epru
+*.epro
+*.eprj*
+*.zip
+AI-easyeda-Projects/
+AI-easyeda-Backups/
+private/
+project.json
+baseline-*.md
+*.local.*
+
+# Node.js dependencies and build outputs
+node_modules/
+dist/
+
+# Temporary files and editor/OS caches
+*.tmp
+*.temp
+*.swp
+*~
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+
+# Local keys and credentials
+*.pem
+*.key
+id_rsa*

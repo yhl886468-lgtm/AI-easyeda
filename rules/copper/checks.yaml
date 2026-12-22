@@ -1,0 +1,19 @@
+- id: GND
+  name: 实铜连通分量与目标一致
+  version: 1.0.0
+  kind: conditional
+  scope: copper
+  trigger: type=copper
+  fields:
+  - island
+  - reference
+  units: 分量
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/copper.md
+  skills:
+  - pcb-copper
+  - pcb-review

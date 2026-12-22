@@ -1,0 +1,6 @@
+root: .
+backup: ../AI-easyeda-Backups
+cache: memory
+output: external-only
+python: '>=3.10'
+yaml: 6.x

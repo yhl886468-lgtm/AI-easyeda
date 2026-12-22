@@ -1,0 +1,38 @@
+- id: SEP
+  name: 器件包络间距
+  version: 1.0.0
+  kind: conditional
+  scope: place
+  trigger: type=place
+  fields:
+  - gap
+  - minimum
+  units: mm
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/placement.md
+  skills:
+  - pcb-placement
+  - pcb-review
+- id: FIX
+  name: 锁定器件位置与角度
+  version: 1.0.0
+  kind: conditional
+  scope: fixed
+  trigger: type=fixed
+  fields:
+  - before
+  - after
+  units: 坐标角度
+  method: eq
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/pcb/placement.md
+  skills:
+  - pcb-placement
+  - pcb-review

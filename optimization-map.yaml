@@ -1,0 +1,57 @@
+candidates:
+  eda-master:
+    file: skills/eda-master/SKILL.md
+    section: 执行与检查
+  schematic-design:
+    file: skills/schematic-design/SKILL.md
+    section: 执行与检查
+  schematic-layout:
+    file: skills/schematic-layout/SKILL.md
+    section: 执行与检查
+  schematic-review:
+    file: skills/schematic-review/SKILL.md
+    section: 执行与检查
+  pcb-placement:
+    file: skills/pcb-placement/SKILL.md
+    section: 执行与检查
+  pcb-routing:
+    file: skills/pcb-routing/SKILL.md
+    section: 执行与检查
+  pcb-copper:
+    file: skills/pcb-copper/SKILL.md
+    section: 执行与检查
+  pcb-layout:
+    file: skills/pcb-layout/SKILL.md
+    section: 执行与检查
+  pcb-review:
+    file: skills/pcb-review/SKILL.md
+    section: 执行与检查
+  power-design:
+    file: skills/power-design/SKILL.md
+    section: 执行与检查
+  analog-design:
+    file: skills/analog-design/SKILL.md
+    section: 执行与检查
+  digital-design:
+    file: skills/digital-design/SKILL.md
+    section: 执行与检查
+  rf-design:
+    file: skills/rf-design/SKILL.md
+    section: 执行与检查
+  emc-design:
+    file: skills/emc-design/SKILL.md
+    section: 执行与检查
+  thermal-design:
+    file: skills/thermal-design/SKILL.md
+    section: 执行与检查
+causes:
+  流程遗漏: 候选入口#执行与检查
+  标准遗漏: 候选规范#设计与复核
+  规则缺失: 对应领域 rules 检查项
+  检测漏报: 对应规则 method 的 validators 实现
+  依赖缺失: manifest.yaml 对应技能
+  工具调用: 核实官方版本、技能调用步骤及 config，不改官方工具
+  偏好: config/preferences.yaml 待审核
+  项目特例: 不更新框架
+  未知: 补充证据
+resolution: 从候选 Skill 在 manifest.yaml 的 files 和 rules 解析条款；反查只作影响范围，不能自动授权。

@@ -1,0 +1,176 @@
+- id: PWR
+  name: 输入可供功率覆盖负载
+  version: 1.0.0
+  kind: conditional
+  scope: power
+  trigger: type=power
+  fields:
+  - vin
+  - current
+  - efficiency
+  - load
+  units: V A 比率 W
+  method: power
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/power.md
+  skills:
+  - power-design
+- id: RATE
+  name: 最坏应力低于允许值
+  version: 1.0.0
+  kind: conditional
+  scope: rating
+  trigger: type=rating
+  fields:
+  - allowed
+  - stress
+  units: 同量纲绝对值
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/safety.md
+  skills:
+  - schematic-design
+  - schematic-review
+  - power-design
+  - emc-design
+- id: ADC
+  name: 输入峰值不超过量程
+  version: 1.0.0
+  kind: conditional
+  scope: adc
+  trigger: type=adc
+  fields:
+  - range
+  - peak
+  units: V
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/analog.md
+  skills:
+  - analog-design
+- id: LEVEL
+  name: 静态逻辑电平裕量
+  version: 1.0.0
+  kind: conditional
+  scope: logic
+  trigger: type=logic
+  fields:
+  - voh
+  - vih
+  - vil
+  - vol
+  units: V
+  method: logic
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/digital.md
+  skills:
+  - digital-design
+- id: TEMP
+  name: 结温估算上限
+  version: 1.0.0
+  kind: conditional
+  scope: heat
+  trigger: type=heat
+  fields:
+  - ambient
+  - loss
+  - theta
+  - limit
+  units: °C W K/W °C
+  method: heat
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/thermal.md
+  skills:
+  - power-design
+  - thermal-design
+- id: ANT
+  name: 天线净空
+  version: 1.0.0
+  kind: conditional
+  scope: antenna
+  trigger: type=antenna
+  fields:
+  - clearance
+  - minimum
+  units: mm
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/rf.md
+  skills:
+  - rf-design
+- id: ESD
+  name: 钳位应力不超允许值
+  version: 1.0.0
+  kind: conditional
+  scope: esd
+  trigger: type=esd
+  fields:
+  - allowed
+  - peak
+  units: V
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/emc.md
+  skills:
+  - emc-design
+- id: RETURN
+  name: 无参考面断裂
+  version: 1.0.0
+  kind: conditional
+  scope: return
+  trigger: type=return
+  fields:
+  - split
+  units: 布尔
+  method: 'false'
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/si-pi.md
+  skills:
+  - pcb-routing
+  - pcb-copper
+  - pcb-review
+  - digital-design
+  - rf-design
+- id: PROBE
+  name: 测试通道净空
+  version: 1.0.0
+  kind: conditional
+  scope: probe
+  trigger: type=probe
+  fields:
+  - gap
+  - minimum
+  units: mm
+  method: ge
+  severity: error
+  basis: 按已核准工况或外部约束核对，见关联规范
+  action: 阻止相关放行并定位复测
+  exception: false
+  standard: standards/dft.md
+  skills:
+  - schematic-review
+  - pcb-review
